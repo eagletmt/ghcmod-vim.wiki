@@ -1,9 +1,9 @@
-## Auto-checking on writing
+h2. Auto-checking on writing
 
-Put the below in your `~/.vimrc`.
-When you write `*.hs` buffer to a file, both check and lint are run.
+Put the below in your @~/.vimrc@.
+When you write @*.hs@ buffer to a file, both check and lint are run.
 
-~~~vim
+```vim
 autocmd BufWritePost *.hs call s:check_and_lint()
 function! s:check_and_lint()
   let l:qflist = ghcmod#make('check')
@@ -13,4 +13,4 @@ function! s:check_and_lint()
   lcd -
   cwindow
 endfunction
-~~~
+```
