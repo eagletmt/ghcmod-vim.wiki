@@ -1,3 +1,29 @@
+h2. Global variables
+
+h3. g:ghcmod_ghc_options
+
+ghc-mod passes these options to GHC.
+By default, ghcmod.vim doesn't pass any GHC options.
+
+Example: passing @-idir1@ and @-idir2@ to GHC
+
+```vim
+let g:ghcmod_ghc_options = ['-idir1', '-idir2']
+```
+
+h3. g:ghcmod_type_highlight
+
+The highlight group used in @:GhcModType@.
+By default, the @Search@ group is used.
+See @:help :highlight@ for details on Vim's highlighting.
+
+Example: highlighting sub-expressions with yellow background
+
+```vim
+hi ghcmodType ctermbg=yellow
+let g:ghcmod_type_highlight = 'ghcmodType'
+```
+
 h2. Auto-checking on writing
 
 Put the below in your @~/.vimrc@.
