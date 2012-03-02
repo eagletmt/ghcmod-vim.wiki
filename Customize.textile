@@ -40,3 +40,9 @@ function! s:check_and_lint()
   cwindow
 endfunction
 ```
+
+If you like *asynchronous* checking, put the below instead.
+
+```vim
+autocmd BufWritePost *.hs call GhcModCheckAndLintAsync
+```
