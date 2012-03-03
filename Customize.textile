@@ -59,3 +59,56 @@ If you like *asynchronous* checking, put the below instead.
 ```vim
 autocmd BufWritePost *.hs call GhcModCheckAndLintAsync
 ```
+
+h2. Autoload functions
+
+These autoload functions would be useful if you want to define a new command using ghcmod.vim.
+
+h3. ghcmod#type()
+
+@ghcmod#type()@ highlights the current sub-expression and returns highlighted region @[line1, col1, line2, col2]@ and its type.
+
+Example return value: @[['6', '10', '6', '17'], 'Maybe a']@
+
+h3. ghcmod#type_clear()
+
+@ghcmod#type_clear()@ clears the highlight created by @ghcmod#type()@.
+
+h3. ghcmod#parse_make(lines)
+
+@ghcmod#parse_make()@ parses _lines_ (which is ghc-mod's output) and returns a list of quickfix items which can be used as an argument of @setqflist()@.
+This function is used by @ghcmod#make()@ and @ghcmod#async_make()@.
+
+Note that ghc-mod produces NUL-characters. Using the result of @split(system('ghc-mod check /path/to/file.hs'), '\n')@ is not a good idea.
+
+h3. ghcmod#make(type)
+
+@ghcmod#make()@ invokes ghc-mod and returns its output as a list of quckfix items.
+_type_ is either @check@ or @lint@.
+
+Example return value: @[{'lnum': '3', 'col': '1', 'filename': 'M.hs', 'type': 'W', 'text': 'Top-level binding with no type signature: foo :: Int'}]@
+
+h3. ghcmod#async_make(type, action)
+
+@ghcmod#async_make()@ invokes ghc-mod asynchronously and set its output at quickfix.
+_action_ is passed to @setqflist()@'s second argument.
+
+h3. ghcmod#exist_session()
+
+@ghcmod#exist_session()@ returns whether running sessions exist created by @ghcmod#async_make()@.
+This is useful when you want to check automatically. See the definition of @:GhcModCheckAndLintAsync@ as an example.
+
+h3. ghcmod#expand()
+
+@ghcmod#expand()@ returns the result of @ghc-mod expand@ as a list of quickfix items.
+
+Example return value: @[{'lnum': '5', 'col': '5', 'filename': 'N.hs', 'text': 'Splicing expression'}, {'text': '  " hello TH " ======> " hello TH "'}]@
+
+h3. ghcmod#check_version(version)
+
+@ghcmod#check_version()@ returns whether ghc-mod's version is higher or equal to _version_.
+
+h3. ghcmod#build_command(args)
+
+@ghcmod#build_command()@ returns a ghc-mod command.
+This function adds @g:ghcmod_ghc_options@ to _args_ .
