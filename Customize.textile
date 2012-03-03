@@ -93,10 +93,11 @@ h3. ghcmod#async_make(type, action)
 @ghcmod#async_make()@ invokes ghc-mod asynchronously and set its output at quickfix.
 _action_ is passed to @setqflist()@'s second argument.
 
-h3. ghcmod#exist_session()
+h3. ghcmod#async#exist_session()
 
-@ghcmod#exist_session()@ returns whether running sessions created by @ghcmod#async_make()@ exist.
-This is useful when you want to check automatically. See the definition of @:GhcModCheckAndLintAsync@ as an example.
+@ghcmod#async#exist_session()@ returns whether running sessions created via @ghcmod#async#register()@ exist.
+@ghcmod#async_make()@ uses @ghcmod#async#register()@ internally.
+This function is useful when you want to run check/lint automatically. See the definition of @:GhcModCheckAndLintAsync@ as an example.
 
 h3. ghcmod#expand()
 
