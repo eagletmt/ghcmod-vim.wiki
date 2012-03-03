@@ -60,6 +60,15 @@ If you like *asynchronous* checking, put the below instead.
 autocmd BufWritePost *.hs call GhcModCheckAndLintAsync
 ```
 
+h3. Displaying check/lint status in statusline
+
+ghcmod.vim gather errors into quickfix, so it could be useful to simply display in statusline whether quickfix is empty or not.
+Put the below in your @~/.vim/ftplugin/haskell.vim@, then the statusline editing Haskell source has [No Errors] or [Errors Found] field.
+
+```vim
+let &l:statusline = '%{empty(getqflist()) ? "[No Errors]" : "[Errors Found]"}' . (empty(&l:statusline) ? &statusline : &l:statusline)
+```
+
 h2. Autoload functions
 
 These autoload functions would be useful if you want to define a new command using ghcmod.vim.
