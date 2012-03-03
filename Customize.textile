@@ -95,7 +95,7 @@ _action_ is passed to @setqflist()@'s second argument.
 
 h3. ghcmod#exist_session()
 
-@ghcmod#exist_session()@ returns whether running sessions exist created by @ghcmod#async_make()@.
+@ghcmod#exist_session()@ returns whether running sessions created by @ghcmod#async_make()@ exist.
 This is useful when you want to check automatically. See the definition of @:GhcModCheckAndLintAsync@ as an example.
 
 h3. ghcmod#expand()
