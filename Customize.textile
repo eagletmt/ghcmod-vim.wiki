@@ -2,13 +2,24 @@ h2. Global variables
 
 h3. g:ghcmod_ghc_options
 
-ghc-mod passes these options to GHC.
+ghcmod.vim passes these options to GHC via ghc-mod.
 By default, ghcmod.vim doesn't pass any GHC options.
 
 Example: passing @-idir1@ and @-idir2@ to GHC
 
 ```vim
 let g:ghcmod_ghc_options = ['-idir1', '-idir2']
+```
+
+h3. g:ghcmod_hlint_options
+
+ghmod.vim passes these options to hlint via ghc-mod.
+By default, ghcmod.vim doesn't pass any hlint options.
+
+Example: passing @'--ignore=Redundant $'@ to hlint
+
+```vim
+let g:ghcmod_hlint_options = ['--ignore=Redundant $']
 ```
 
 h3. g:ghcmod_type_highlight
@@ -24,7 +35,9 @@ hi ghcmodType ctermbg=yellow
 let g:ghcmod_type_highlight = 'ghcmodType'
 ```
 
-h2. Auto-checking on writing
+h2. Customization tips
+
+h3. Auto-checking on writing
 
 Put the below in your @~/.vimrc@.
 When you write @*.hs@ buffer to a file, both check and lint are run.
