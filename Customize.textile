@@ -51,6 +51,9 @@ function! s:check_and_lint()
   call setqflist(l:qflist)
   lcd -
   cwindow
+  if empty(l:qflist)
+    echo "No errors found"
+  endif
 endfunction
 ```
 
