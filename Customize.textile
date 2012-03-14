@@ -58,7 +58,7 @@ endfunction
 If you like *asynchronous* checking, put the below instead.
 
 ```vim
-autocmd BufWritePost *.hs call GhcModCheckAndLintAsync
+autocmd BufWritePost *.hs GhcModCheckAndLintAsync
 ```
 
 h3. Displaying check/lint status in statusline
